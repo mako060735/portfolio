@@ -77,7 +77,31 @@ function initHeroFallback() {
     });
   }
 }
+function initContactForm() {
+  const form = document.querySelector(".contact__form");
+  if (!form) return;
 
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault(); // ← ページ遷移止める
+
+    const data = new FormData(form);
+
+    const response = await fetch(form.action, {
+      method: "POST",
+      body: data,
+      headers: {
+        Accept: "application/json",
+      },
+    });
+
+    if (response.ok) {
+      alert("送信されました！");
+      form.reset();
+    } else {
+      alert("送信に失敗しました…");
+    }
+  });
+}
 // ============================================
 // Mobile Hamburger Menu
 // ============================================
@@ -146,5 +170,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initSmoothScroll();
   initMobileMenu();
   initScrollHeader();
+  initContactForm();
 });
 
